@@ -21,7 +21,13 @@ Trabajo Final Integrador — Tecnicatura Universitaria en Programación, UTN.
 |---|---|
 | **Integrantes** | Juan Francisco Reales · Elian Rivoira · Patricio Tomás Rinaldi |
 | **Tutor** | Gerardo Adrián Herrera |
-| **Propuesta (1.ª entrega)** | [`docs/entrega-1-propuesta.md`](docs/entrega-1-propuesta.md) |
+| **Aplicación** | [https://gastos-bq8.pages.dev](https://gastos-bq8.pages.dev) |
+| **API** | `https://gastos-api-rrr-d2eyhtcmcabudrgk.canadacentral-01.azurewebsites.net` ([estado](https://gastos-api-rrr-d2eyhtcmcabudrgk.canadacentral-01.azurewebsites.net/actuator/health)) |
+| **Documentación** | [`docs/`](docs/README.md) |
+| **Entregas** | [Propuesta (1.ª)](docs/entrega-1-propuesta.md) · [Esquema y módulos (2.ª)](docs/entrega-2-esquema-y-modulos.md) |
+
+La API corre en el plan gratuito de App Service: si estuvo un rato sin uso, el primer pedido tarda
+unos segundos en responder.
 
 ---
 
@@ -183,6 +189,14 @@ este repositorio, y requiere permisos de administración.
 ---
 
 ## Despliegue
+
+| | |
+|---|---|
+| **Cliente web** | [https://gastos-bq8.pages.dev](https://gastos-bq8.pages.dev), en Cloudflare Pages |
+| **API** | `https://gastos-api-rrr-d2eyhtcmcabudrgk.canadacentral-01.azurewebsites.net`, en Azure App Service |
+
+El cliente web lo compila y publica Cloudflare Pages en cada incorporación a `main`, sin pasar por
+GitHub Actions.
 
 El backend corre en **Azure App Service** (Linux, Java 21) y usa una **Azure Database for
 PostgreSQL – Flexible Server** (PostgreSQL 17). Lo despliega el trabajo *Despliegue del backend*

@@ -4,8 +4,7 @@ Proyecto Gastos. Trabajo Final Integrador, TUP UTN.
 
 El recorrido completo sobre el entorno desplegado, que la propuesta fija como primer criterio de
 éxito: registro, verificación, invitación de un segundo integrante, carga de gastos y consulta del
-análisis (iteración 5, tarea 8). Es la evidencia que cita el §12 del
-[informe final](entrega-final.md).
+análisis.
 
 | | |
 |---|---|
