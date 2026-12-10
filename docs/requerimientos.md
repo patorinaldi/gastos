@@ -134,8 +134,8 @@ Cada RNF se expresa con una métrica verificable. Se evitan términos como "ráp
 
 | ID | Requisito | Métrica de verificación |
 |---|---|---|
-| RNF-10 | El registro de un gasto desde la API de integración debe responder en menos de 1 segundo en el percentil 95. | Medición sobre el entorno desplegado con 10.000 gastos cargados. |
-| RNF-11 | Las consultas de análisis del período deben responder en menos de 2 segundos en el percentil 95, con un hogar de hasta 10.000 gastos. | Igual que RNF-10. |
+| RNF-10 | El registro de un gasto desde la API de integración debe responder en menos de 1 segundo en el percentil 95. | Medición sobre el entorno desplegado con 10.000 gastos cargados. Resultado: 208 ms en el percentil 95 ([rendimiento.md](rendimiento.md)). |
+| RNF-11 | Las consultas de análisis del período deben responder en menos de 2 segundos en el percentil 95, con un hogar de hasta 10.000 gastos. | Igual que RNF-10. Resultado: 266 ms en el percentil 95 en la consulta más lenta ([rendimiento.md](rendimiento.md)). |
 | RNF-12 | El listado de gastos debe paginarse, con un tamaño de página máximo de 100 elementos. | Revisión del contrato de la API. La petición de un tamaño mayor se acota o se rechaza. |
 | RNF-13 | Las consultas frecuentes por hogar, fecha, categoría e integrante deben apoyarse en índices y no en recorridos secuenciales de tabla. | `EXPLAIN` sobre las consultas del listado y del análisis. |
 
