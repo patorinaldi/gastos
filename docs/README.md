@@ -15,6 +15,7 @@ Documentación técnica e informes de todas las entregas del proyecto **Gastos**
 | [trazabilidad.md](trazabilidad.md) | Matrices que relacionan requisitos, historias, casos de uso, reglas de negocio y tablas de la base de datos. |
 | [despliegue.md](despliegue.md) | Guía de despliegue: variables de entorno, primer despliegue, verificación y problemas frecuentes. |
 | [atajo.md](atajo.md) | El atajo de iPhone que registra los pagos con Apple Pay: instalación, uso, notificaciones y limitaciones. |
+| [verificacion-e2e.md](verificacion-e2e.md) | El recorrido completo sobre el entorno desplegado: registro, verificación, invitación, carga de gastos y análisis, con el resultado de cada paso. |
 | [der/](der/) | Diagrama entidad-relación completo: [código DBML](der/DER-gastos-code.md) y [diagrama exportado](der/DER-gastos.svg). |
 
 ## Entregas
