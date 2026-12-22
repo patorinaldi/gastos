@@ -1,6 +1,6 @@
 # Rendimiento
 
-Proyecto Gastos. Trabajo Final Integrador, TUP UTN.
+Proyecto EntreCasa. Trabajo Final Integrador, TUP UTN.
 
 La medición de RNF-10 y RNF-11 sobre el entorno desplegado, con el plan que fijó la
 [segunda entrega](entrega-2-esquema-y-modulos.md): cargar 10.000 gastos en un hogar y medir el

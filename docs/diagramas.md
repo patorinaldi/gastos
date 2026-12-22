@@ -1,6 +1,6 @@
 # Diagramas
 
-Proyecto Gastos. Trabajo Final Integrador, TUP UTN.
+Proyecto EntreCasa. Trabajo Final Integrador, TUP UTN.
 
 Los diagramas están escritos en Mermaid. El
 DER completo está aparte en [der/](der/).
@@ -32,7 +32,7 @@ flowchart LR
     I(("Integrante"))
     C(("Cliente<br/>automatizado"))
 
-    subgraph SYS["Sistema Gastos"]
+    subgraph SYS["Sistema EntreCasa"]
         subgraph M1["M1 · Identidad y acceso"]
             CU01(["CU-01 Registrar cuenta<br/>y crear hogar"])
             VER(["Verificar correo"])

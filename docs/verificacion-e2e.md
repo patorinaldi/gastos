@@ -1,6 +1,6 @@
 # Verificación de punta a punta
 
-Proyecto Gastos. Trabajo Final Integrador, TUP UTN.
+Proyecto EntreCasa. Trabajo Final Integrador, TUP UTN.
 
 El recorrido completo sobre el entorno desplegado, que la propuesta fija como primer criterio de
 éxito: registro, verificación, invitación de un segundo integrante, carga de gastos y consulta del

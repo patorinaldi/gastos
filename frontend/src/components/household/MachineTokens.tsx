@@ -20,7 +20,7 @@ type Copy = 'idle' | 'copied' | 'failed'
  * El atajo de iPhone (docs/atajo.md). Si el atajo cambia, se comparte de nuevo y cambia este enlace,
  * y quizás las capturas de los pasos.
  */
-const SHORTCUT_URL = 'https://www.icloud.com/shortcuts/2d36a066c057443ea1312e72540bea31'
+const SHORTCUT_URL = 'https://www.icloud.com/shortcuts/02f19f3b337143bf83db166dddd4e46a'
 
 /**
  * Los tokens de las automatizaciones (RF-07, HU-17): emitir uno para un atajo del teléfono que carga
@@ -102,7 +102,7 @@ export function MachineTokens() {
         <li className={styles.step}>
           <h3 className={styles.stepTitle}>Ejecutalo una vez a mano</h3>
           <p className={styles.stepText}>
-            Abrí la app Atajos y tocá <strong>Gastos</strong>. Te pide el token: pegalo y tocá{' '}
+            Abrí la app Atajos y tocá <strong>EntreCasa</strong>. Te pide el token: pegalo y tocá{' '}
             <strong>Listo</strong>. Si sirve, lo guarda en el teléfono y te avisa a quién y a qué hogar se
             conectó. Esta vez no registra ningún gasto.
           </p>
@@ -112,7 +112,7 @@ export function MachineTokens() {
               width={660}
               height={303}
               loading="lazy"
-              alt="El atajo pide el token con el mensaje «Pega tu token de Gastos», un campo de texto y los botones Cancelar y Listo."
+              alt="El atajo pide el token con el mensaje «Pegá tu token de EntreCasa», un campo de texto y los botones Cancelar y Listo."
             />
           </figure>
         </li>
@@ -129,7 +129,7 @@ export function MachineTokens() {
               width={660}
               height={274}
               loading="lazy"
-              alt="La automatización «Cuando use un pase o tarjeta de pago de Wallet sin contacto», del atajo Gastos, con su interruptor apagado."
+              alt="La automatización «Cuando use un pase o tarjeta de pago de Wallet sin contacto», del atajo EntreCasa, con su interruptor apagado."
             />
           </figure>
         </li>
@@ -144,8 +144,8 @@ export function MachineTokens() {
           <dd>La app rechazó el pago, por ejemplo por un importe que no pudo leer. Cargalo a mano.</dd>
           <dt>No se pudo conectar con el servidor</dt>
           <dd>La app no respondió a tiempo. Cargá ese gasto a mano.</dd>
-          <dt>Te vuelve a pedir el token</dt>
-          <dd>El token ya no sirve, por ejemplo porque lo revocaste. Emití otro y pegalo.</dd>
+          <dt>El token ya no es válido</dt>
+          <dd>Lo revocaste, o te cambiaste de hogar. El atajo lo borra y la próxima vez te pide otro: emitilo y pegalo.</dd>
         </dl>
       </details>
 

@@ -1,6 +1,6 @@
 # Modelo de datos
 
-Proyecto Gastos. Trabajo Final Integrador, TUP UTN.
+Proyecto EntreCasa. Trabajo Final Integrador, TUP UTN.
 
 Descripción del esquema de base de datos: cada tabla, sus restricciones y las políticas de
 aislamiento. El diagrama entidad-relación está en [der/](der/), con el código DBML en

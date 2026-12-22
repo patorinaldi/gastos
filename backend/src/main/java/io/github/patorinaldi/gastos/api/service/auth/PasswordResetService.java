@@ -125,7 +125,7 @@ public class PasswordResetService {
         String body = """
                 Hola, %s:
 
-                Recibimos un pedido para restablecer la contraseña de tu cuenta en Gastos. Para elegir \
+                Recibimos un pedido para restablecer la contraseña de tu cuenta en EntreCasa. Para elegir \
                 una nueva, abrí este enlace:
 
                 %s
@@ -133,7 +133,7 @@ public class PasswordResetService {
                 El enlace vence en 24 horas y sirve una sola vez. Si no lo pediste, ignorá este correo: \
                 tu contraseña sigue siendo la misma.
                 """.formatted(user.getName(), link);
-        return new EmailMessage(user.getEmail(), "Restablecer tu contraseña de Gastos", body);
+        return new EmailMessage(user.getEmail(), "Restablecer tu contraseña de EntreCasa", body);
     }
 
     /**

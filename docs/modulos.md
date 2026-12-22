@@ -1,6 +1,6 @@
 # Definición funcional de los módulos
 
-Proyecto Gastos. Trabajo Final Integrador, TUP UTN.
+Proyecto EntreCasa. Trabajo Final Integrador, TUP UTN.
 
 Detalle de los ocho módulos declarados en la propuesta: qué resuelve cada uno, qué expone, qué
 reglas hace cumplir y de qué depende. Los identificadores `RF-xx`, `RNF-xx` y `RN-xx` remiten a

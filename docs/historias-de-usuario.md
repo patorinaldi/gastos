@@ -1,6 +1,6 @@
 # Historias de usuario
 
-Proyecto Gastos. Trabajo Final Integrador, TUP UTN.
+Proyecto EntreCasa. Trabajo Final Integrador, TUP UTN.
 
 Las historias describen la funcionalidad desde la perspectiva de quien la usa, y los requisitos de
 [requerimientos.md](requerimientos.md), desde la del sistema. Las historias cubren toda la

@@ -17,7 +17,7 @@ public class SmtpEmailSender implements EmailSender {
     private final String from;
 
     /**
-     * @param from remitente, por ejemplo {@code Gastos <no-responder@gastos.ejemplo>}; tiene que ser
+     * @param from remitente, por ejemplo {@code EntreCasa <no-responder@entrecasa.ejemplo>}; tiene que ser
      *             una dirección que el proveedor permita usar
      */
     public SmtpEmailSender(JavaMailSender mailSender, String from) {
