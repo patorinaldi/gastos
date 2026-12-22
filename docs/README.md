@@ -1,6 +1,6 @@
 # Documentación
 
-Documentación técnica e informes de todas las entregas del proyecto **Gastos**.
+Documentación técnica e informes de todas las entregas del proyecto **EntreCasa**.
 
 ## Documentación del sistema
 

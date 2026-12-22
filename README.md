@@ -1,4 +1,4 @@
-# Gastos
+# EntreCasa
 
 [![CI](https://github.com/patorinaldi/gastos/actions/workflows/ci.yml/badge.svg)](https://github.com/patorinaldi/gastos/actions/workflows/ci.yml)
 
@@ -16,6 +16,10 @@ condiciones escritas a mano en cada consulta: una política del motor alcanza a 
 consultas y falla de forma cerrada.
 
 Trabajo Final Integrador — Tecnicatura Universitaria en Programación, UTN.
+
+El proyecto se presentó con el nombre Gastos y el producto pasó a llamarse EntreCasa. El
+repositorio, el paquete Java, los roles de la base de datos y los dominios del despliegue
+conservan `gastos` como identificador técnico.
 
 | | |
 |---|---|

@@ -1,6 +1,6 @@
 # Especificación de requerimientos
 
-Proyecto Gastos. Trabajo Final Integrador, TUP UTN.
+Proyecto EntreCasa. Trabajo Final Integrador, TUP UTN.
 
 Este documento especifica qué debe hacer el sistema y con qué calidad. Las reglas del dominio que
 restringen estos requisitos están en [reglas-de-negocio.md](reglas-de-negocio.md).

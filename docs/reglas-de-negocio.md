@@ -1,6 +1,6 @@
 # Reglas de negocio
 
-Proyecto Gastos. Trabajo Final Integrador, TUP UTN.
+Proyecto EntreCasa. Trabajo Final Integrador, TUP UTN.
 
 Las reglas de negocio son las restricciones del dominio que el sistema debe hacer cumplir siempre,
 con independencia de la interfaz desde la que se opere. Se distinguen de los requisitos funcionales
