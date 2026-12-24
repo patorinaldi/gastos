@@ -28,7 +28,7 @@ conservan `gastos` como identificador técnico.
 | **Aplicación** | [https://gastos-bq8.pages.dev](https://gastos-bq8.pages.dev) |
 | **API** | `https://gastos-api-rrr-d2eyhtcmcabudrgk.canadacentral-01.azurewebsites.net` ([estado](https://gastos-api-rrr-d2eyhtcmcabudrgk.canadacentral-01.azurewebsites.net/actuator/health)) |
 | **Documentación** | [`docs/`](docs/README.md) |
-| **Entregas** | [Propuesta (1.ª)](docs/entrega-1-propuesta.md) · [Esquema y módulos (2.ª)](docs/entrega-2-esquema-y-modulos.md) |
+| **Entregas** | [Propuesta (1.ª)](docs/entrega-1-propuesta.md) · [Esquema y módulos (2.ª)](docs/entrega-2-esquema-y-modulos.md) · [Informe final (PDF)](docs/entrega-final.pdf) |
 
 La API corre en el plan gratuito de App Service: si estuvo un rato sin uso, el primer pedido tarda
 unos segundos en responder.
