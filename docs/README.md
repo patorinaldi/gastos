@@ -25,6 +25,7 @@ Documentación técnica e informes de todas las entregas del proyecto **EntreCas
 |---|---|
 | [entrega-1-propuesta.md](entrega-1-propuesta.md) | Propuesta de proyecto de la 1.ª entrega. Problema, alcance, stack, arquitectura, estrategia de datos y seguridad, plan de trabajo y riesgos. |
 | [entrega-2-esquema-y-modulos.md](entrega-2-esquema-y-modulos.md) | Esquema de datos y definición de módulos de la 2.ª entrega. Esquema definitivo y aislamiento entre hogares, estado de los módulos, cambios respecto de la propuesta y respuesta a las observaciones recibidas. |
+| [entrega-final.md](entrega-final.md) ([PDF](entrega-final.pdf)) | Informe final. Problema y contexto, objetivos y alcance, análisis y modelo, arquitectura y tecnologías, implementación, pruebas y validación, y resultados y conclusiones. |
 
 ## Cómo leer esta documentación
 
