@@ -1,6 +1,6 @@
 # Documentación
 
-Documentación técnica e informes de todas las entregas del proyecto **Gastos**.
+Documentación técnica e informes de todas las entregas del proyecto **EntreCasa**.
 
 ## Documentación del sistema
 
@@ -14,6 +14,9 @@ Documentación técnica e informes de todas las entregas del proyecto **Gastos**
 | [historias-de-usuario.md](historias-de-usuario.md) | Las 20 historias (INVEST) con criterios de aceptación en formato Given-When-Then. |
 | [trazabilidad.md](trazabilidad.md) | Matrices que relacionan requisitos, historias, casos de uso, reglas de negocio y tablas de la base de datos. |
 | [despliegue.md](despliegue.md) | Guía de despliegue: variables de entorno, primer despliegue, verificación y problemas frecuentes. |
+| [rendimiento.md](rendimiento.md) | Medición de RNF-10 y RNF-11 sobre el entorno desplegado, con un hogar de 10.000 gastos: método, datos y resultados. |
+| [atajo.md](atajo.md) | El atajo de iPhone que registra los pagos con Apple Pay: instalación, uso, notificaciones y limitaciones. |
+| [verificacion-e2e.md](verificacion-e2e.md) | El recorrido completo sobre el entorno desplegado: registro, verificación, invitación, carga de gastos y análisis, con el resultado de cada paso. |
 | [der/](der/) | Diagrama entidad-relación completo: [código DBML](der/DER-gastos-code.md) y [diagrama exportado](der/DER-gastos.svg). |
 
 ## Entregas

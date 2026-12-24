@@ -10,6 +10,7 @@ están en el [README principal](../README.md#frontend).
 | `src/pages/` | Una pantalla por ruta |
 | `src/components/ui/` | Primitivos: `Button`, `ButtonLink`, `TextField`, `SelectField`, `Notice` |
 | `src/components/states/` | Estados de carga, vacío y error de toda pantalla que consulta el servidor (RNF-16) |
+| `src/pages/RouteErrorPage.tsx` | Lo que se ve si una pantalla falla al dibujarse, en lugar de la pantalla por defecto de React Router, que muestra el stack en inglés (RNF-17). Pide recargar o volver al inicio, sin mostrar el detalle de la excepción |
 | `src/components/layout/` | Piezas de estructura de una pantalla: `PageHeader` y `Brand`, la marca que comparten los dos layouts |
 | `src/styles/` | `tokens.css` con las variables del sistema de diseño, `base.css` con el reset y el foco, y `typography.module.css` con estilos de texto compartidos |
 | `src/components/expenses/` | El formulario de un gasto, compartido por el alta y la edición, y el selector de período del listado |
@@ -79,6 +80,17 @@ lo genera: queda en el estado de la pantalla y en ningún otro lado, ni en la di
 recién la confirmación lo canjea con `confirm: true`. Al cambiarse de hogar no se pide otro token: la
 pantalla vuelve a pedir el hogar y los integrantes.
 
+La misma pantalla tiene los tokens de las automatizaciones de quien la mira
+(`components/household/MachineTokens.tsx`, RF-07): emitir uno para un atajo del teléfono, que carga
+gastos por la captura rápida, ver los que hay con su último uso, y revocarlos. Emitirlo pide la
+contraseña actual, y el token en claro se muestra una sola vez, como el código de invitación, solo
+para copiarlo: la dirección y el encabezado ya los trae el atajo, y para otra automatización están en
+[docs/atajo.md](../docs/atajo.md). La contraseña se borra del formulario después de cada intento.
+
+La sección es también la guía del atajo de iPhone ([docs/atajo.md](../docs/atajo.md)): cuatro pasos
+numerados, con el formulario de emisión en el segundo, y dos capturas de la app Atajos en
+`src/assets/atajo/`, que se cargan recién al llegar a ellas (`loading="lazy"`).
+
 ## Gastos
 
 El alta (`/expenses/new`) pide solo importe y comercio; la fecha, el medio de pago y la categoría
@@ -104,6 +116,25 @@ salieron de ella, que es lo que dice el aviso. Antes de crearla, el campo del pa
 gastos de la bandeja coincide, con la misma comparación que el backend (`src/patterns.ts`), y un
 patrón que no coincide con el comercio del grupo se rechaza: la regla se crearía y esos gastos
 seguirían ahí. Sin la regla, se clasifican solo los gastos del grupo, de a uno.
+
+## Categorías
+
+`/categories` es el catálogo del hogar (`components/categories/`, RF-24): crear, renombrar y dar de
+baja. El nombre se valida como el de una persona antes de enviarlo, y uno repetido, sin distinguir
+mayúsculas, se marca en el campo con el mensaje del servidor (RN-09). La baja pide confirmación y
+dice qué pasa: se eliminan las reglas de la categoría, y sus gastos la conservan. La lista se pide
+una vez y después se actualiza con las respuestas (`src/catalog.ts`): volver a pedirla en cada
+cambio dibujaría la carga y se llevaría el foco de la fila editada.
+
+## Reglas
+
+`/rules` lista las reglas del hogar (`components/rules/`, RF-43), agrupadas por categoría y con una
+búsqueda por patrón o por categoría que compara sin mayúsculas ni tildes, y el patrón por su clave,
+como el servidor (`src/rules.ts`). Si la regla recién creada no coincide con la búsqueda, la
+búsqueda se limpia para que se vea. El alta valida el patrón como la bandeja (`src/patterns.ts`), y un patrón
+repetido se marca en el campo con la categoría de la regla que ya existe y cómo cambiarla: eliminarla
+y crearla de nuevo. Eliminar pide confirmación; los gastos que la regla ya clasificó conservan su
+categoría. Como el catálogo de categorías, la lista se pide una vez y se actualiza con las respuestas.
 
 ## Pruebas
 

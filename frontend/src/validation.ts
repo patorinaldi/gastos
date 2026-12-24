@@ -68,6 +68,23 @@ export function validateHouseholdName(name: string): string | undefined {
 }
 
 /**
+ * El nombre de una categoría (CategoryContracts.SaveCategoryRequest): se muestra en los selectores,
+ * en el tablero y en cada gasto, así que tiene las mismas reglas que el de una persona.
+ */
+export function validateCategoryName(name: string): string | undefined {
+  if (name.trim() === '') {
+    return 'Ingresá un nombre para la categoría'
+  }
+  if (name.length > NAME_MAX_LENGTH) {
+    return `Usá un nombre de hasta ${NAME_MAX_LENGTH} caracteres`
+  }
+  if (!DISPLAY_NAME.test(name)) {
+    return 'Escribí el nombre sin caracteres invisibles: a veces se cuelan al pegarlo'
+  }
+  return undefined
+}
+
+/**
  * El código de invitación. El formato no se valida acá: el servidor acepta minúsculas, espacios y
  * guiones de más, y un código mal escrito responde lo mismo que uno vencido.
  */
@@ -97,6 +114,25 @@ export function validateNewPassword(password: string): string | undefined {
   }
   if (utf8.encode(password).length > PASSWORD_MAX_BYTES) {
     return `Usá una contraseña más corta: admite hasta ${PASSWORD_MAX_BYTES} caracteres, menos si lleva tildes o eñes`
+  }
+  return undefined
+}
+
+const TOKEN_NAME_MAX_LENGTH = 100
+
+/**
+ * El nombre de un token de cliente máquina (CreateMachineTokenRequest): sirve para reconocer el
+ * dispositivo al revocarlo, así que no puede verse vacío ni tener caracteres invisibles.
+ */
+export function validateTokenName(name: string): string | undefined {
+  if (name.trim() === '') {
+    return 'Poné un nombre para reconocerlo, por ejemplo "Atajo del teléfono"'
+  }
+  if (name.length > TOKEN_NAME_MAX_LENGTH) {
+    return `Usá un nombre de hasta ${TOKEN_NAME_MAX_LENGTH} caracteres`
+  }
+  if (!DISPLAY_NAME.test(name)) {
+    return 'Escribí el nombre sin caracteres invisibles: a veces se cuelan al pegarlo'
   }
   return undefined
 }

@@ -1,6 +1,6 @@
-# Diagrama entidad-relación (DBML) — Gastos
+# Diagrama entidad-relación (DBML) — EntreCasa
 
-Este archivo contiene el modelo de datos de la app **Gastos** escrito en
+Este archivo contiene el modelo de datos de la app **EntreCasa** escrito en
 [DBML](https://dbml.dbdiagram.io/docs) (Database Markup Language).
 
 DBML no es el diagrama en sí, sino el código fuente para generarlo: describe

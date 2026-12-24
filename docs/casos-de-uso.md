@@ -1,6 +1,6 @@
 # Casos de uso
 
-Proyecto Gastos. Trabajo Final Integrador, TUP UTN.
+Proyecto EntreCasa. Trabajo Final Integrador, TUP UTN.
 
 Especificación detallada de los flujos críticos del sistema. Cada caso documenta el flujo
 principal, los flujos alternativos (caminos secundarios válidos) y los flujos de excepción (manejo

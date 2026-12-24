@@ -14,7 +14,7 @@
     <artifactId>gastos</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>gastos</name>
-    <description>API REST de Gastos — registro y analisis de gastos compartidos</description>
+    <description>API REST de EntreCasa — registro y analisis de gastos compartidos</description>
 
     <properties>
         <java.version>21</java.version>

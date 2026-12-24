@@ -172,14 +172,14 @@ public class EmailVerificationService {
         String body = """
                 Hola, %s:
 
-                Para terminar de crear tu cuenta en Gastos, confirmá tu correo abriendo este enlace:
+                Para terminar de crear tu cuenta en EntreCasa, confirmá tu correo abriendo este enlace:
 
                 %s
 
                 El enlace vence en 24 horas y sirve una sola vez. Si venció, podés pedir otro desde la \
                 pantalla de inicio de sesión. Si no creaste una cuenta, ignorá este correo.
                 """.formatted(name, link);
-        return new EmailMessage(email, "Confirmá tu correo en Gastos", body);
+        return new EmailMessage(email, "Confirmá tu correo en EntreCasa", body);
     }
 
     /**

@@ -1,6 +1,6 @@
 # Trazabilidad
 
-Proyecto Gastos. Trabajo Final Integrador, TUP UTN.
+Proyecto EntreCasa. Trabajo Final Integrador, TUP UTN.
 
 Relaciona los artefactos del sistema en un solo lugar: requisitos funcionales (RF), historias de
 usuario (HU), casos de uso (CU), reglas de negocio (RN) y el esquema de la base de datos. Cada

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  validateCategoryName,
   validateEmail,
   validateHouseholdName,
   validateInvitationCode,
@@ -7,6 +8,7 @@ import {
   validateName,
   validateNewPassword,
   validatePassword,
+  validateTokenName,
 } from './validation.ts'
 
 describe('validateName', () => {
@@ -156,5 +158,46 @@ describe('validateMerchant', () => {
   it('rechaza los caracteres invisibles, como el backend', () => {
     expect(validateMerchant('Carre\u200bfour')).toMatch(/invisibles/)
     expect(validateMerchant('\u200b')).toMatch(/invisibles/)
+  })
+})
+
+describe('validateTokenName', () => {
+  it('pide un nombre para reconocer el dispositivo', () => {
+    expect(validateTokenName('')).toMatch(/Poné un nombre/)
+    expect(validateTokenName('   ')).toMatch(/Poné un nombre/)
+    expect(validateTokenName('Atajo del teléfono')).toBeUndefined()
+  })
+
+  it('acepta hasta 100 caracteres, como el backend', () => {
+    expect(validateTokenName('a'.repeat(100))).toBeUndefined()
+    expect(validateTokenName('a'.repeat(101))).toMatch(/hasta 100/)
+  })
+
+  it('rechaza los caracteres invisibles, que harían irreconocible el token en la lista', () => {
+    expect(validateTokenName('Ata​jo')).toMatch(/invisibles/)
+    expect(validateTokenName('‮ojatA')).toMatch(/invisibles/)
+  })
+})
+
+describe('validateCategoryName', () => {
+  it('acepta un nombre con tildes', () => {
+    expect(validateCategoryName('Educación')).toBeUndefined()
+    expect(validateCategoryName('Mascotas 🐾')).toBeUndefined()
+  })
+
+  it('pide un nombre que no sea solo espacios', () => {
+    expect(validateCategoryName('')).toBe('Ingresá un nombre para la categoría')
+    expect(validateCategoryName('   ')).toBe('Ingresá un nombre para la categoría')
+  })
+
+  it('acepta hasta 200 caracteres, como el backend', () => {
+    expect(validateCategoryName('a'.repeat(200))).toBeUndefined()
+    expect(validateCategoryName('a'.repeat(201))).toMatch(/hasta 200/)
+  })
+
+  // Se vería igual que otra categoría en los selectores y en el tablero, sin serlo.
+  it('rechaza los caracteres invisibles', () => {
+    expect(validateCategoryName('Super​mercado')).toMatch(/invisibles/)
+    expect(validateCategoryName('‮oicivres')).toMatch(/invisibles/)
   })
 })

@@ -1,6 +1,6 @@
 # Definición funcional de los módulos
 
-Proyecto Gastos. Trabajo Final Integrador, TUP UTN.
+Proyecto EntreCasa. Trabajo Final Integrador, TUP UTN.
 
 Detalle de los ocho módulos declarados en la propuesta: qué resuelve cada uno, qué expone, qué
 reglas hace cumplir y de qué depende. Los identificadores `RF-xx`, `RNF-xx` y `RN-xx` remiten a
@@ -26,14 +26,14 @@ sobre el que se apoyan todos está en [modelo-de-datos.md](modelo-de-datos.md).
 
 | Módulo | Responsable | Estado |
 |---|---|---|
-| M1 Identidad y acceso | Juan (usuario), Pato (núcleo de seguridad) | Alta de cuenta, verificación de correo, inicio de sesión, sesión, emisión, revocación y autenticación de tokens de cliente máquina y restablecimiento de contraseña implementados; en el cliente web, las pantallas de registro, inicio de sesión, confirmación de correo y restablecimiento de contraseña implementadas, y las de tokens de cliente máquina pendientes. Con `EMAIL_SENDER=console`, el alta y los enlaces por correo responden 503 |
+| M1 Identidad y acceso | Juan (usuario), Patricio (núcleo de seguridad) | Alta de cuenta, verificación de correo, inicio de sesión, sesión, emisión, revocación y autenticación de tokens de cliente máquina y restablecimiento de contraseña implementados; en el cliente web, las pantallas de registro, inicio de sesión, confirmación de correo y restablecimiento de contraseña implementadas, y la de tokens de cliente máquina, en la pantalla del hogar (M7). Con `EMAIL_SENDER=console`, el alta y los enlaces por correo responden 503 |
 | M2 Hogares | Elian | Backend y pantalla del hogar implementados: integrantes, invitación, canje con confirmación y nombre |
 | M3 Gastos | Elian | Alta con categoría automática, detalle, edición, baja lógica y listado con filtros implementados; en el cliente web, las pantallas de alta, edición y baja, y el listado de movimientos con filtros, implementadas |
-| M4 Categorización | Elian | Catálogo, motor de reglas en el alta, bandeja y reglas con reclasificación implementados; en el cliente web, la bandeja con la creación de reglas implementada, y las pantallas del catálogo de categorías y del listado de reglas pendientes |
+| M4 Categorización | Elian | Catálogo, motor de reglas en el alta, bandeja y reglas con reclasificación implementados; en el cliente web, la bandeja con la creación de reglas, el catálogo de categorías y el listado de reglas implementados |
 | M5 Análisis | Juan | Resumen, serie mensual y ranking de comercios implementados, con los filtros del listado |
 | M6 API de integración | Juan | Captura rápida implementada, con normalización de importes y autenticación por token de cliente máquina |
-| M7 Interfaz de usuario | Elian, Pato | Sistema de diseño, shell y pantallas de registro, inicio de sesión, confirmación de correo y restablecimiento de contraseña implementados; tablero con período, total, evolución mensual, distribución, movimientos recientes y filtrado desde los gráficos; pantalla del hogar; alta, edición y baja de gastos, listado de movimientos con filtros y bandeja de no categorizados con creación de reglas; el resto de las pantallas pendiente |
-| M8 Plataforma y calidad | Pato | Migraciones, aislamiento y entidades implementados |
+| M7 Interfaz de usuario | Elian, Patricio | Sistema de diseño, shell y pantallas de registro, inicio de sesión, confirmación de correo y restablecimiento de contraseña implementados; tablero con período, total, evolución mensual, distribución, movimientos recientes y filtrado desde los gráficos; pantalla del hogar, con los tokens de las automatizaciones y la guía del atajo de iPhone; alta, edición y baja de gastos, listado de movimientos con filtros y bandeja de no categorizados con creación de reglas; catálogo de categorías con alta, renombrado y baja; y listado de reglas con búsqueda, alta y eliminación |
+| M8 Plataforma y calidad | Patricio | Migraciones, aislamiento, entidades, integración continua y despliegue implementados |
 
 ---
 
@@ -711,6 +711,8 @@ Requisitos: RF-33 a RF-38. No funcionales: RNF-14 a RNF-17, RNF-26.
 | Tablero | Selector de período, total, gráficos de distribución y evolución, movimientos recientes y filtrado desde los gráficos (RF-34 a RF-37). |
 | Movimientos | Listado paginado con filtros combinables y alta, edición y baja de gastos. |
 | Bandeja de no categorizados | Gastos sin categoría y alta de reglas desde ahí (RF-22, RF-23). |
+| Categorías | Catálogo del hogar: alta, renombrado y baja lógica (RF-24). |
+| Reglas | Reglas patrón-categoría del hogar, agrupadas por categoría, con búsqueda, alta y eliminación (RF-23, RF-43). |
 | Hogar | Integrantes, generación y canje de códigos de invitación, ajustes (RF-38). |
 
 **Sesión.** El token del login se guarda en el navegador y dura sus 7 días (RNF-29). Sin sesión,
@@ -745,6 +747,17 @@ vista previa dice qué hogar es, si el actual queda archivado y cuántos tokens 
 revocan, y recién la confirmación canjea el código. Cancelar no lo consume. Después del canje la
 pantalla vuelve a pedir el hogar y los integrantes; el token de sesión sigue sirviendo (RN-18).
 
+**Categorías.** Una lista por nombre, con el alta arriba. Renombrar y dar de baja se hacen en la
+fila: la baja pide confirmación y avisa que se eliminan las reglas de la categoría y que sus gastos
+la conservan (RN-16). La lista se pide una vez y se actualiza con cada respuesta del servidor, así la
+fila editada no pierde el foco; lo que cambie otro integrante se ve al volver a la pantalla.
+
+**Reglas.** Agrupadas por categoría, con una búsqueda por patrón o por categoría, porque el catálogo
+inicial ya trae 43. El alta es la misma que la de la bandeja y responde cuántos gastos reclasificó;
+también es cómo se cambia la categoría de un patrón, eliminando su regla y creándola de nuevo, que es
+lo que sugiere el 409. Eliminar pide confirmación y avisa que los gastos ya clasificados conservan su
+categoría (RF-43). La lista se pide una vez y se actualiza con cada respuesta del servidor.
+
 Depende de todos los módulos de la API.
 
 ---
@@ -760,7 +773,7 @@ RNF-25, RNF-27, RNF-28.
 
 | Componente | Estado | Descripción |
 |---|---|---|
-| Migraciones versionadas | Implementado | V1 esquema base, V2 rol y políticas de aislamiento, V2.5 índice de correo, V3 catálogo inicial, V4 baja lógica, V5 cambio de hogar y tablas de acceso, V6 versión de sesión. |
+| Migraciones versionadas | Implementado | V1 esquema base, V2 rol y políticas de aislamiento, V2.5 índice de correo, V3 catálogo inicial, V4 baja lógica, V5 cambio de hogar y tablas de acceso, V6 versión de sesión, V7 canje único de las invitaciones (RN-05). |
 | Rol de aplicación restringido | Implementado | `gastos_api`, sin privilegio de omisión de políticas ni de superusuario. |
 | Propagación del contexto de hogar | Implementado | Se fija al inicio de cada transacción, con alcance transaccional para que no se filtre entre peticiones al devolver la conexión al pool. |
 | Entidades y repositorios | Implementado | Siete entidades validadas contra el esquema al arrancar. |
@@ -769,8 +782,8 @@ RNF-25, RNF-27, RNF-28.
 | Migraciones complementarias | Implementado | Migración V5: tokens de verificación y restablecimiento, invitaciones y tokens de cliente máquina, guardados como hash y sin RLS por ser datos de acceso. Archivado de hogares y cambio de hogar conservando los gastos en el hogar anterior (RN-18). |
 | Baja lógica | Implementado | Marca de baja (`active`, `deleted_at`) en gastos y categorías, con un check que impide que se contradigan. El borrado por JPA es una baja lógica. Los gastos dados de baja quedan fuera de todas las consultas; las categorías, solo de las que las ofrecen, y sus reglas se eliminan. Índice único parcial para que un nombre dado de baja no siga ocupando el suyo. |
 | Manejo global de errores | Implementado | Los errores de los controladores y de la validación, y los 401 y 403 que responde la cadena de seguridad antes de llegar a un controlador, salen como `problem+json` con el mismo formato. La cadena conserva además el header `WWW-Authenticate`. Los errores no previstos, como una violación de integridad que el servicio no tradujo, los reenvía el contenedor a `/error`, que responde un 500 con el mismo formato y un mensaje para el usuario, sin detalle técnico (RNF-17). La excepción queda en el log, sin los valores que informa la base (RNF-09). |
-| Integración continua | Implementado | GitHub Actions en cada PR: el backend con `./mvnw verify`, incluidas las pruebas de integración contra un PostgreSQL de Testcontainers, y el frontend con chequeo de tipos, build y lint. Que una ejecución en rojo bloquee la incorporación depende de marcar los dos checks como obligatorios en la protección de `main`. |
-| Despliegue | Backend implementado, cliente web pendiente | El backend se publica en Azure App Service en cada incorporación a `main`, con Flyway al arrancar contra una Azure Database for PostgreSQL – Flexible Server (PostgreSQL 17). La preparación de la base y las variables de entorno están en el README. Falta publicar el cliente web. |
+| Integración continua | Implementado | GitHub Actions en cada PR: el backend con `./mvnw verify`, incluidas las pruebas de integración contra un PostgreSQL de Testcontainers, y el frontend con chequeo de tipos, build, lint y pruebas. La protección de `main` exige los dos checks, `Backend` y `Frontend`: una ejecución en rojo bloquea la incorporación (RF-42). |
+| Despliegue | Implementado | El backend se publica en Azure App Service en cada incorporación a `main`, con Flyway al arrancar contra una Azure Database for PostgreSQL – Flexible Server (PostgreSQL 17). El cliente web se publica en Cloudflare Pages, que compila y publica cada incorporación a `main`. La preparación de la base, las variables de entorno y la verificación están en [despliegue.md](despliegue.md). |
 
 **Verificación de estado.** `GET /actuator/health` responde sin autenticación y sin detalle de
 componentes. El detalle revelaría nombres de host, esquemas y estado de las dependencias (RF-41).

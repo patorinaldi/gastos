@@ -12,9 +12,9 @@ export function Brand({ to, className }: BrandProps) {
   const classes = [styles.brand, className].filter(Boolean).join(' ')
   return to ? (
     <Link to={to} className={classes}>
-      Gastos
+      EntreCasa
     </Link>
   ) : (
-    <span className={classes}>Gastos</span>
+    <span className={classes}>EntreCasa</span>
   )
 }

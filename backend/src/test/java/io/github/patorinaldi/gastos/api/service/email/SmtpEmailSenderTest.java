@@ -12,7 +12,7 @@ import static org.mockito.Mockito.verify;
 
 class SmtpEmailSenderTest {
 
-    private static final String FROM = "Gastos <no-responder@gastos.ejemplo>";
+    private static final String FROM = "EntreCasa <no-responder@entrecasa.ejemplo>";
 
     private final JavaMailSender mailSender = mock(JavaMailSender.class);
 

@@ -1,6 +1,6 @@
 # Guía de despliegue
 
-Proyecto Gastos. Trabajo Final Integrador, TUP UTN.
+Proyecto EntreCasa. Trabajo Final Integrador, TUP UTN.
 
 Cómo se despliega el sistema, qué variables de entorno necesita cada parte y cómo comprobar que un
 despliegue quedó bien. La ejecución local está en el [README](../README.md#instalación-y-ejecución-local),
@@ -35,7 +35,7 @@ en App Service, y `ApplicationYamlTest` comprueba que el mapeo exista.
 | `JWT_SECRET` | **Sí, no arranca sin ella** | Clave de firma del token de sesión, de 32 caracteres o más (RNF-07). Cambiarla cierra todas las sesiones abiertas |
 | `WEB_URL` | **Sí, no arranca sin ella** | Dirección del cliente web, por ejemplo `https://gastos.pages.dev`: `http` o `https`, absoluta, sin query ni fragmento. Con ella se arman los enlaces de verificación y de restablecimiento |
 | `EMAIL_SENDER` | **Sí, no arranca sin ella** | `smtp`, el envío real, o `console`, que solo escribe los correos en el log. Con `console`, el alta y los pedidos de enlaces responden `503`, para que los enlaces de un solo uso no queden en el log |
-| `EMAIL_FROM` | Con `smtp` | Remitente, por ejemplo `Gastos <no-responder@gastos.ejemplo>`. Tiene que ser una dirección que el proveedor permita usar |
+| `EMAIL_FROM` | Con `smtp` | Remitente, por ejemplo `EntreCasa <no-responder@entrecasa.ejemplo>`. Tiene que ser una dirección que el proveedor permita usar |
 | `MAIL_HOST`, `MAIL_PORT` | Con `smtp` | Servidor SMTP del proveedor y su puerto, `587` si no se indica. La conexión exige STARTTLS |
 | `MAIL_USERNAME`, `MAIL_PASSWORD` | Con `smtp` | Credenciales SMTP del proveedor. La conexión exige autenticación |
 | `CORS_ALLOWED_ORIGINS` | En la práctica, sí | Orígenes del cliente web, separados por coma y exactos (`https://gastos.pages.dev`, sin barra final). Vacía, ningún navegador puede llamar a la API desde otro origen |
@@ -202,7 +202,7 @@ Producción envía con **Gmail**.
    | `MAIL_PORT` | `587` |
    | `MAIL_USERNAME` | la casilla completa, `<casilla>@gmail.com` |
    | `MAIL_PASSWORD` | la contraseña de aplicación |
-   | `EMAIL_FROM` | la misma casilla, con el nombre adelante: `Gastos <` + la casilla + `>`. Gmail reemplaza un remitente distinto por la casilla autenticada |
+   | `EMAIL_FROM` | la misma casilla, con el nombre adelante: `EntreCasa <` + la casilla + `>`. Gmail reemplaza un remitente distinto por la casilla autenticada |
 
 4. Recién después, `EMAIL_SENDER=smtp` (ver el orden de la [sección 6](#6-cambios-que-suman-variables)).
 
